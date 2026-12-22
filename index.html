@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليل العطور والأسعار — سُراقة</title>
+<meta name="theme-color" content="#013E37">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --green:#013E37;
+  --green-deep:#012E29;
+  --ivory:#FFFCF6;
+  --ivory-2:#FCF6E8;
+  --chip:#FBF3E4;
+  --chip-2:#F6F4E9;
+  --line:#E4CBA2;
+  --line-soft:#EAD8BA;
+  --ink:#0B3B33;
+  --muted:#8C7B62;
+  --gold:#E0B57C;
+  --gold-strong:#C08C4E;
+  --danger:#B4552F;
+  --shadow:0 6px 18px rgba(0,0,0,.16);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--green);
+  color:var(--ivory);
+  font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.5;
+  min-height:100vh;
+  padding:0 14px calc(28px + env(safe-area-inset-bottom));
+  padding-top:env(safe-area-inset-top);
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:520px;margin:0 auto}
+
+/* ===== header ===== */
+header{text-align:center;padding:14px 0 10px}
+.logo{display:block;width:92px;margin:0 auto;height:auto}
+.subtitle{
+  margin:2px 0 0;
+  font-size:14.5px;
+  letter-spacing:.3px;
+  color:var(--gold);
+  font-weight:500;
+}
+
+/* ===== search ===== */
+.search{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  background:var(--ivory);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:12px 14px;
+  margin:14px 0 10px;
+  box-shadow:var(--shadow);
+}
+.search svg{flex:0 0 auto;color:var(--muted)}
+.search input{
+  flex:1;
+  min-width:0;
+  border:0;
+  background:transparent;
+  font-family:inherit;
+  font-size:15.5px;
+  color:var(--ink);
+  outline:none;
+  padding:0;
+}
+.search input::placeholder{color:#A99B84}
+
+/* ===== add button ===== */
+.addbtn{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-family:inherit;
+  font-size:16.5px;
+  font-weight:700;
+  color:var(--ink);
+  background:linear-gradient(180deg,#F0CE9C,#DFA96B);
+  border:1px solid #D8A96C;
+  border-radius:16px;
+  padding:14px 12px;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,.18);
+}
+.addbtn:active{background:linear-gradient(180deg,#E8C491,#D6A066)}
+
+/* ===== cards ===== */
+.list{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.card{
+  background:linear-gradient(180deg,var(--ivory),var(--ivory-2));
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:13px;
+  box-shadow:var(--shadow);
+  color:var(--ink);
+}
+.chead{display:flex;align-items:center;gap:9px}
+.ph{
+  flex:0 0 auto;
+  width:56px;height:56px;
+  border-radius:14px;
+  background:#FBF0DC;
+  border:1px solid var(--line-soft);
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  color:#D9B583;
+  padding:0;
+  cursor:pointer;
+}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cname{
+  flex:1;
+  min-width:0;
+  font-size:19px;
+  font-weight:700;
+  line-height:1.3;
+  color:var(--ink);
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.acts{display:flex;gap:8px;flex:0 0 auto}
+.ic{
+  width:40px;height:40px;
+  border-radius:12px;
+  background:var(--chip);
+  border:1px solid var(--line-soft);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  padding:0;
+  color:var(--ink);
+}
+.ic.del{color:var(--danger)}
+.ic:active{background:#F3E7D2}
+
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--chip);
+  border:1px solid var(--line-soft);
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.chip b{font-size:13.5px;font-weight:700;color:var(--ink)}
+
+.slabel{
+  margin:14px 2px 7px;
+  font-size:12px;
+  color:var(--gold-strong);
+  letter-spacing:.2px;
+}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sz{
+  background:#FFFDF7;
+  border:1px solid var(--line-soft);
+  border-radius:12px;
+  padding:8px 9px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  min-width:0;
+}
+.sz b{font-size:16.5px;font-weight:700;color:var(--ink)}
+.sz span{font-size:12px;color:var(--gold-strong);white-space:nowrap}
+.sz.empty b{color:#C6B79F;font-weight:600}
+
+.alt{
+  margin-top:10px;
+  background:var(--chip-2);
+  border:1px solid var(--line-soft);
+  border-radius:13px;
+  padding:9px 12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.alt .bottle{flex:0 0 auto;color:#D9B583;display:flex}
+.alt .atext{flex:1;min-width:0;text-align:right}
+.alt .alabel{font-size:11.5px;color:var(--muted);line-height:1.2}
+.alt .aname{font-size:15px;font-weight:700;color:var(--ink);line-height:1.35;overflow:hidden;text-overflow:ellipsis}
+.alt .aprice{flex:0 0 auto;font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
+
+.empty-state{
+  text-align:center;
+  color:#BFD3CC;
+  font-size:14.5px;
+  padding:40px 18px;
+  line-height:1.8;
+}
+.footnote{
+  margin:22px 6px 0;
+  text-align:center;
+  font-size:11.5px;
+  color:#9FBDB5;
+  line-height:1.7;
+}
+
+/* ===== sheet ===== */
+.sheet[hidden]{display:none}
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet-bg{position:absolute;inset:0;background:rgba(2,26,23,.62)}
+.sheet-panel{
+  position:relative;
+  width:100%;
+  max-width:520px;
+  max-height:92vh;
+  display:flex;
+  flex-direction:column;
+  background:linear-gradient(180deg,var(--ivory),var(--ivory-2));
+  color:var(--ink);
+  border-radius:20px 20px 0 0;
+  border:1px solid var(--line);
+  border-bottom:0;
+  box-shadow:0 -8px 26px rgba(0,0,0,.3);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.sheet-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px 10px;
+  border-bottom:1px solid var(--line-soft);
+  flex:0 0 auto;
+}
+.sheet-head h2{margin:0;font-size:17px;font-weight:700;color:var(--ink)}
+.xbtn{
+  width:36px;height:36px;border-radius:11px;
+  background:var(--chip);border:1px solid var(--line-soft);
+  color:var(--ink);font-size:17px;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+}
+.sheet-body{padding:14px 16px 18px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.field{margin-bottom:13px}
+.field > label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+.field input{
+  width:100%;
+  font-family:inherit;
+  font-size:16px;
+  color:var(--ink);
+  background:#FFFDF7;
+  border:1px solid var(--line-soft);
+  border-radius:11px;
+  padding:11px 12px;
+  outline:none;
+}
+.field input:focus{border-color:#D2A96E;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.photo-row{
+  display:flex;align-items:center;gap:11px;
+  background:var(--chip);
+  border:1px solid var(--line-soft);
+  border-radius:13px;
+  padding:10px;
+  margin-bottom:13px;
+}
+.photo-thumb{
+  width:62px;height:62px;border-radius:12px;
+  background:#FBF0DC;border:1px solid var(--line-soft);
+  overflow:hidden;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;color:#D9B583;
+}
+.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-actions{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.photo-actions .row{display:flex;gap:8px}
+.sbtn{
+  font-family:inherit;font-size:13.5px;
+  border-radius:10px;padding:9px 12px;
+  background:#FFFDF7;border:1px solid var(--line-soft);
+  color:var(--ink);cursor:pointer;flex:1;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.sbtn.warn{color:var(--danger)}
+.sbtn[hidden]{display:none}
+.photo-note{font-size:11.5px;color:var(--muted);line-height:1.5}
+
+.prices-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.pcell label{display:block;font-size:12px;color:var(--gold-strong);margin-bottom:4px;text-align:center}
+.pcell input{text-align:center;padding:10px 6px}
+
+.savebtn{
+  width:100%;
+  font-family:inherit;font-size:16.5px;font-weight:700;color:var(--ink);
+  background:linear-gradient(180deg,#F0CE9C,#DFA96B);
+  border:1px solid #D8A96C;border-radius:14px;
+  padding:14px;margin-top:6px;cursor:pointer;
+}
+.savebtn:active{background:linear-gradient(180deg,#E8C491,#D6A066)}
+.hint-line{font-size:11.5px;color:var(--muted);margin:10px 2px 0;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="logo.png" alt="سُراقة">
+    <p class="subtitle">دليل العطور والأسعار</p>
+  </header>
+
+  <div class="search">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+    <input id="q" type="text" placeholder="ابحث باسم العطر" autocomplete="off">
+  </div>
+
+  <button class="addbtn" id="addBtn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    إضافة عطر جديد
+  </button>
+
+  <div class="list" id="list"></div>
+  <p class="footnote">البيانات والصور محفوظة على الموبايل ده بس. لو مسحت بيانات المتصفح أو غيّرت الموبايل، القائمة تضيع.</p>
+</div>
+
+<!-- ===== add / edit sheet ===== -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">إضافة عطر جديد</h2>
+      <button class="xbtn" id="sheetClose" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="field">
+        <label for="f-name">اسم العطر</label>
+        <input id="f-name" type="text" placeholder="مثال: الثائر" autocomplete="off">
+      </div>
+
+      <div class="photo-row">
+        <div class="photo-thumb" id="photoThumb">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"/><path d="M8 6h8a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1z"/><path d="M9.5 11h5"/></svg>
+        </div>
+        <div class="photo-actions">
+          <div class="row">
+            <button class="sbtn" id="pickPhoto" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.7l1.2-1.7h6.2L15.8 6h2.7A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg>
+              صورة العطر
+            </button>
+            <button class="sbtn warn" id="rmPhoto" type="button" hidden>شيل الصورة</button>
+          </div>
+          <div class="photo-note">من الكاميرا أو المعرض. الصورة بتتصغّر قبل الحفظ عشان متاخدش مساحة.</div>
+        </div>
+      </div>
+      <input id="fileInput" type="file" accept="image/*" style="display:none">
+
+      <div class="two">
+        <div class="field">
+          <label for="f-oil">زيت (ج.م)</label>
+          <input id="f-oil" type="text" inputmode="decimal" placeholder="0" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-percent">تشغيل (%)</label>
+          <input id="f-percent" type="text" inputmode="decimal" placeholder="0" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-shelf">رقم الرف</label>
+        <input id="f-shelf" type="text" placeholder="مثال: 3" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label>أسعار الأحجام (ج.م)</label>
+        <div class="prices-grid" id="pricesGrid"></div>
+      </div>
+
+      <div class="field">
+        <label>العطر البديل</label>
+        <div class="two">
+          <input id="f-altname" type="text" placeholder="اسم العطر البديل" autocomplete="off">
+          <input id="f-altprice" type="text" inputmode="decimal" placeholder="السعر" autocomplete="off">
+        </div>
+      </div>
+
+      <button class="savebtn" id="saveBtn">حفظ</button>
+      <p class="hint-line">كل حاجة بتتحفظ على الموبايل ده بس.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var KEY = "soraqa-catalog-v1";
+  var SIZES = [5, 10, 20, 30, 55, 100];
+  var ARABIC = "٠١٢٣٤٥٦٧٨٩";
+
+  /* ---------- helpers ---------- */
+  function toLatinDigits(s){
+    s = String(s == null ? "" : s);
+    for(var i=0;i<10;i++){ s = s.split(ARABIC[i]).join(String(i)); }
+    return s;
+  }
+  function parseNum(raw){
+    if(raw == null) return null;
+    var s = toLatinDigits(raw).trim();
+    if(!s) return null;
+    s = s.replace(/[٫،,\s]/g,".").replace(/[^0-9.]/g,"");
+    var parts = s.split(".");
+    if(parts.length > 2) s = parts.shift() + "." + parts.join("");
+    var n = parseFloat(s);
+    return isFinite(n) ? n : null;
+  }
+  function fmtNum(n){
+    if(n == null || n === "" || !isFinite(n)) return "";
+    var r = Math.round(n*100)/100;
+    return (r % 1 === 0) ? String(r) : r.toFixed(2).replace(/0+$/,"").replace(/\.$/,"");
+  }
+  function norm(s){
+    return String(s == null ? "" : s)
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+      .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+      .replace(/\s+/g," ")
+      .trim()
+      .toLowerCase();
+  }
+  function uid(){ return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+  /* ---------- data ---------- */
+  var SEED = ["الثائر","سترونجر ويز يو","بلاك افغانو","توباكو فانيلا","خمرة قهوة","أمير العود","مضاوي"];
+
+  var data = { perfumes: [] };
+
+  function emptyPerfume(name){
+    var p = { id: uid(), name: name || "", oil: null, percent: null, shelf: "",
+              prices: {}, altName: "", altPrice: null, ts: Date.now() };
+    SIZES.forEach(function(s){ p.prices[s] = null; });
+    return p;
+  }
+  function load(){
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch(e){ raw = null; }
+    if(raw){
+      try{
+        var p = JSON.parse(raw);
+        if(p && Object.prototype.toString.call(p.perfumes) === "[object Array]"){
+          data = p;
+          data.perfumes.forEach(function(x){
+            if(!x.prices || typeof x.prices !== "object") x.prices = {};
+            SIZES.forEach(function(s){ if(!(s in x.prices)) x.prices[s] = null; });
+            if(typeof x.shelf !== "string") x.shelf = (x.shelf == null ? "" : String(x.shelf));
+          });
+          return;
+        }
+      }catch(e){}
+    }
+    // first run: seed his own products with empty prices
+    data = { perfumes: [] };
+    SEED.forEach(function(n){ data.perfumes.push(emptyPerfume(n)); });
+    save();
+  }
+  function save(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify(data));
+      return true;
+    }catch(e){
+      return false;
+    }
+  }
+
+  /* ---------- photo store (IndexedDB) ---------- */
+  var DB_NAME = "soraqa-catalog", STORE = "photos", dbPromise = null;
+  function openDB(){
+    if(dbPromise) return dbPromise;
+    dbPromise = new Promise(function(resolve, reject){
+      if(!window.indexedDB) return reject(new Error("no idb"));
+      var rq = indexedDB.open(DB_NAME, 1);
+      rq.onupgradeneeded = function(){ 
+        var db = rq.result;
+        if(!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+      };
+      rq.onsuccess = function(){ resolve(rq.result); };
+      rq.onerror = function(){ reject(rq.error || new Error("idb error")); };
+    });
+    return dbPromise;
+  }
+  function photoPut(id, blob){
+    return openDB().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction(STORE, "readwrite");
+        tx.objectStore(STORE).put(blob, id);
+        tx.oncomplete = function(){ resolve(true); };
+        tx.onerror = function(){ reject(tx.error || new Error("put failed")); };
+        tx.onabort = function(){ reject(tx.error || new Error("put aborted")); };
+      });
+    });
+  }
+  function photoGet(id){
+    return openDB().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction(STORE, "readonly");
+        var rq = tx.objectStore(STORE).get(id);
+        rq.onsuccess = function(){ resolve(rq.result || null); };
+        rq.onerror = function(){ reject(rq.error || new Error("get failed")); };
+      });
+    });
+  }
+  function photoDel(id){
+    return openDB().then(function(db){
+      return new Promise(function(resolve, reject){
+        var tx = db.transaction(STORE, "readwrite");
+        tx.objectStore(STORE).delete(id);
+        tx.oncomplete = function(){ resolve(true); };
+        tx.onerror = function(){ reject(tx.error || new Error("del failed")); };
+      });
+    });
+  }
+
+  var photoUrls = {};   // id -> objectURL
+  function photoUrl(id, cb){
+    if(photoUrls[id]) return cb(photoUrls[id]);
+    photoGet(id).then(function(blob){
+      if(!blob) return cb(null);
+      var url = URL.createObjectURL(blob);
+      photoUrls[id] = url;
+      cb(url);
+    }).catch(function(){ cb(null); });
+  }
+  function dropPhotoUrl(id){
+    if(photoUrls[id]){ URL.revokeObjectURL(photoUrls[id]); delete photoUrls[id]; }
+  }
+
+  function compressImage(file){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        var max = 720;
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if(!w || !h){ URL.revokeObjectURL(url); return reject(new Error("bad image")); }
+        var sc = Math.min(1, max / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+        var cv = document.createElement("canvas");
+        cv.width = cw; cv.height = ch;
+        var ctx = cv.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, 0, 0, cw, ch);
+        URL.revokeObjectURL(url);
+        cv.toBlob(function(blob){
+          if(!blob) return reject(new Error("no blob"));
+          resolve(blob);
+        }, "image/jpeg", 0.74);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("bad image")); };
+      img.src = url;
+    });
+  }
+
+  /* ---------- render ---------- */
+  var listEl = document.getElementById("list");
+  var qEl = document.getElementById("q");
+
+  var BOTTLE_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"/><path d="M8 6h8a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1z"/><path d="M9.5 11h5"/></svg>';
+  var EDIT_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg>';
+  var TRASH_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V5h5v2"/><path d="M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/><path d="M10.5 11v5.5M13.5 11v5.5"/></svg>';
+  var SMALL_BOTTLE = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"/><path d="M8 6h8a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1z"/><path d="M9.5 11h5"/></svg>';
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function cardHTML(p){
+    var chips = "";
+    chips += '<span class="chip"><span>تشغيل</span><b>' + (p.percent == null ? "—" : fmtNum(p.percent) + "%") + '</b></span>';
+    chips += '<span class="chip"><span>زيت</span><b>' + (p.oil == null ? "—" : fmtNum(p.oil) + " ج.م") + '</b></span>';
+    if(p.shelf) chips += '<span class="chip"><span>رف</span><b>' + esc(p.shelf) + '</b></span>';
+
+    var sizes = SIZES.map(function(s){
+      var v = p.prices ? p.prices[s] : null;
+      var empty = (v == null || v === "") ? " empty" : "";
+      return '<div class="sz' + empty + '"><b>' + (empty ? "—" : fmtNum(v)) + '</b><span>ملي ' + s + '</span></div>';
+    }).join("");
+
+    var alt = "";
+    if((p.altName && p.altName.trim()) || p.altPrice != null){
+      alt = '<div class="alt">' +
+              '<span class="bottle">' + SMALL_BOTTLE + '</span>' +
+              '<span class="atext"><span class="alabel">العطر البديل</span>' +
+              '<span class="aname">' + esc(p.altName || "—") + '</span></span>' +
+              '<span class="aprice">' + (p.altPrice == null ? "" : fmtNum(p.altPrice) + " ج.م") + '</span>' +
+            '</div>';
+    }
+
+    return '<article class="card" data-id="' + p.id + '">' +
+      '<div class="chead">' +
+        '<button class="ph" data-act="photo" aria-label="صورة العطر">' + BOTTLE_SVG + '</button>' +
+        '<div class="cname">' + esc(p.name || "بدون اسم") + '</div>' +
+        '<div class="acts">' +
+          '<button class="ic" data-act="edit" aria-label="تعديل">' + EDIT_SVG + '</button>' +
+          '<button class="ic del" data-act="del" aria-label="حذف">' + TRASH_SVG + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="chips">' + chips + '</div>' +
+      '<div class="slabel">أسعار الأحجام</div>' +
+      '<div class="sizes">' + sizes + '</div>' +
+      alt +
+    '</article>';
+  }
+
+  function visiblePerfumes(){
+    var q = norm(qEl.value);
+    if(!q) return data.perfumes.slice();
+    return data.perfumes.filter(function(p){
+      return norm(p.name).indexOf(q) !== -1 || norm(p.altName).indexOf(q) !== -1;
+    });
+  }
+
+  function render(){
+    var items = visiblePerfumes();
+    if(!items.length){
+      listEl.innerHTML = '<div class="empty-state">' +
+        (data.perfumes.length ? "مفيش عطر بالاسم ده." : "لسه مفيش عطور.<br>اضغط «إضافة عطر جديد».") +
+        '</div>';
+      return;
+    }
+    listEl.innerHTML = items.map(cardHTML).join("");
+    // load photos
+    items.forEach(function(p){
+      var el = listEl.querySelector('.card[data-id="' + p.id + '"] .ph');
+      if(!el) return;
+      photoUrl(p.id, function(url){
+        if(!url) return;
+        var target = listEl.querySelector('.card[data-id="' + p.id + '"] .ph');
+        if(target) target.innerHTML = '<img src="' + url + '" alt="">';
+      });
+    });
+  }
+
+  listEl.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-act]");
+    if(!btn) return;
+    var card = btn.closest(".card");
+    if(!card) return;
+    var id = card.getAttribute("data-id");
+    var p = data.perfumes.filter(function(x){ return x.id === id; })[0];
+    if(!p) return;
+    var act = btn.getAttribute("data-act");
+    if(act === "edit" || act === "photo") openSheet(p);
+    if(act === "del") deletePerfume(p);
+  });
+
+  qEl.addEventListener("input", render);
+
+  /* ---------- delete ---------- */
+  function deletePerfume(p){
+    if(!confirm('تحذف «' + (p.name || "العطر") + '» من الدليل؟')) return;
+    var idx = data.perfumes.indexOf(p);
+    var removed = data.perfumes.splice(idx, 1)[0];
+    if(!save()){
+      data.perfumes.splice(idx, 0, removed);
+      alert("تعذر حفظ الحذف على هذا الجهاز، لذلك لم يتم حذف العطر. جرّب مرة أخرى.");
+      return;
+    }
+    dropPhotoUrl(p.id);
+    photoDel(p.id).catch(function(){});
+    render();
+  }
+
+  /* ---------- sheet ---------- */
+  var sheet = document.getElementById("sheet");
+  var sheetTitle = document.getElementById("sheetTitle");
+  var fName = document.getElementById("f-name");
+  var fOil = document.getElementById("f-oil");
+  var fPercent = document.getElementById("f-percent");
+  var fShelf = document.getElementById("f-shelf");
+  var fAltName = document.getElementById("f-altname");
+  var fAltPrice = document.getElementById("f-altprice");
+  var pricesGrid = document.getElementById("pricesGrid");
+  var fileInput = document.getElementById("fileInput");
+  var photoThumb = document.getElementById("photoThumb");
+  var pickPhoto = document.getElementById("pickPhoto");
+  var rmPhoto = document.getElementById("rmPhoto");
+
+  var editing = null;        // perfume object being edited (or new draft)
+  var pendingPhoto = null;   // compressed blob chosen but not yet saved
+  var pendingPhotoUrl = null;
+  var removePhoto = false;
+
+  // build price inputs once
+  SIZES.forEach(function(s){
+    var d = document.createElement("div");
+    d.className = "pcell";
+    d.innerHTML = '<label for="f-p' + s + '">ملي ' + s + '</label>' +
+      '<input id="f-p' + s + '" type="text" inputmode="decimal" placeholder="—" autocomplete="off">';
+    pricesGrid.appendChild(d);
+  });
+  function priceInput(s){ return document.getElementById("f-p" + s); }
+
+  // live-convert Arabic-Indic digits in numeric fields
+  [fOil, fPercent, fAltPrice].concat(SIZES.map(priceInput)).forEach(function(inp){
+    inp.addEventListener("input", function(){
+      var v = toLatinDigits(inp.value);
+      if(v !== inp.value) inp.value = v;
+    });
+  });
+
+  function setThumb(url){
+    photoThumb.innerHTML = url
+      ? '<img src="' + url + '" alt="">'
+      : '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"/><path d="M8 6h8a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1z"/><path d="M9.5 11h5"/></svg>';
+    rmPhoto.hidden = !url;
+  }
+
+  function openSheet(p){
+    editing = p;
+    sheetTitle.textContent = p.__isNew ? "إضافة عطر جديد" : "تعديل العطر";
+    fName.value = p.name || "";
+    fOil.value = p.oil == null ? "" : fmtNum(p.oil);
+    fPercent.value = p.percent == null ? "" : fmtNum(p.percent);
+    fShelf.value = p.shelf || "";
+    fAltName.value = p.altName || "";
+    fAltPrice.value = p.altPrice == null ? "" : fmtNum(p.altPrice);
+    SIZES.forEach(function(s){
+      var v = p.prices ? p.prices[s] : null;
+      priceInput(s).value = (v == null || v === "") ? "" : fmtNum(v);
+    });
+    pendingPhoto = null;
+    removePhoto = false;
+    if(pendingPhotoUrl){ URL.revokeObjectURL(pendingPhotoUrl); pendingPhotoUrl = null; }
+    setThumb(null);
+    if(!p.__isNew){
+      photoUrl(p.id, function(url){ if(url && !pendingPhoto && !removePhoto) setThumb(url); });
+    }
+    sheet.hidden = false;
+    document.body.style.overflow = "hidden";
+    setTimeout(function(){ fName.focus(); }, 120);
+  }
+
+  function closeSheet(){
+    sheet.hidden = true;
+    document.body.style.overflow = "";
+    if(pendingPhotoUrl){ URL.revokeObjectURL(pendingPhotoUrl); pendingPhotoUrl = null; }
+    pendingPhoto = null;
+    editing = null;
+  }
+
+  document.getElementById("sheetClose").addEventListener("click", closeSheet);
+  document.getElementById("sheetBg").addEventListener("click", closeSheet);
+  document.getElementById("addBtn").addEventListener("click", function(){
+    var p = emptyPerfume("");
+    p.__isNew = true;
+    openSheet(p);
+  });
+
+  pickPhoto.addEventListener("click", function(){ fileInput.click(); });
+  fileInput.addEventListener("change", function(){
+    var f = fileInput.files && fileInput.files[0];
+    if(!f) return;
+    if(!/^image\//.test(f.type)){ alert("الملف ده مش صورة."); fileInput.value = ""; return; }
+    compressImage(f).then(function(blob){
+      if(pendingPhotoUrl) URL.revokeObjectURL(pendingPhotoUrl);
+      pendingPhoto = blob;
+      pendingPhotoUrl = URL.createObjectURL(blob);
+      removePhoto = false;
+      setThumb(pendingPhotoUrl);
+      fileInput.value = "";
+    }).catch(function(){
+      alert("مش قادر أقرا الصورة دي. جرّب صورة تانية.");
+      fileInput.value = "";
+    });
+  });
+  rmPhoto.addEventListener("click", function(){
+    pendingPhoto = null;
+    if(pendingPhotoUrl){ URL.revokeObjectURL(pendingPhotoUrl); pendingPhotoUrl = null; }
+    removePhoto = true;
+    setThumb(null);
+    fileInput.value = "";
+  });
+
+  document.getElementById("saveBtn").addEventListener("click", function(){
+    if(!editing) return;
+    var name = fName.value.trim();
+    if(!name){
+      fName.focus();
+      fName.style.borderColor = "#C08A7E";
+      setTimeout(function(){ fName.style.borderColor = ""; }, 1300);
+      return;
+    }
+
+    var prices = {};
+    SIZES.forEach(function(s){
+      var v = parseNum(priceInput(s).value);
+      prices[s] = v;
+    });
+
+    var next = {
+      id: editing.id,
+      name: name,
+      oil: parseNum(fOil.value),
+      percent: parseNum(fPercent.value),
+      shelf: fShelf.value.trim(),
+      prices: prices,
+      altName: fAltName.value.trim(),
+      altPrice: parseNum(fAltPrice.value),
+      ts: editing.ts || Date.now()
+    };
+
+    var isNew = !!editing.__isNew;
+    var snapshot = JSON.stringify(data.perfumes);
+    if(isNew) data.perfumes.unshift(next);
+    else {
+      var idx = -1;
+      for(var i=0;i<data.perfumes.length;i++) if(data.perfumes[i].id === next.id){ idx = i; break; }
+      if(idx === -1) return;
+      data.perfumes[idx] = next;
+    }
+
+    if(!save()){
+      data.perfumes = JSON.parse(snapshot);
+      alert(isNew
+        ? "تعذر حفظ العطر على هذا الجهاز، لذلك لم يتم حفظه. جرّب مرة أخرى."
+        : "تعذر حفظ التعديل على هذا الجهاز، لذلك لم يتم حفظه. جرّب مرة أخرى.");
+      return;
+    }
+
+    // photo side-effects after the record is safely saved
+    var photoJob = Promise.resolve(true);
+    if(pendingPhoto){
+      photoJob = photoPut(next.id, pendingPhoto).then(function(){
+        dropPhotoUrl(next.id);
+        return true;
+      }).catch(function(){ return false; });
+    } else if(removePhoto){
+      photoJob = photoDel(next.id).then(function(){ dropPhotoUrl(next.id); return true; }).catch(function(){ return false; });
+    }
+
+    photoJob.then(function(ok){
+      if(!ok) alert("العطر اتحفظ، لكن الصورة مش اتحفظت على الجهاز. جرّب تضيفها تاني.");
+      closeSheet();
+      render();
+    });
+  });
+
+  /* ---------- start ---------- */
+  load();
+  render();
+
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>
