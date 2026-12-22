@@ -1,4 +1,4 @@
-var CACHE = "soraqa-catalog-v1";
+var CACHE = "soraqa-catalog-v2";
 var FILES = ["./", "./index.html", "./manifest.json", "./logo.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function(e){
